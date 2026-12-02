@@ -1,6 +1,6 @@
 # Contributing to Slackish
 
-Thanks for helping improve Slackish. This repository is a browser-persisted demo;
+Thanks for helping improve Slackish. This repository is a browser-persisted workspace;
 keep the default experience usable without accounts, API keys, or a backend.
 
 ## Local development

@@ -2,7 +2,7 @@
   "name": "slackish",
   "version": "0.1.0",
   "private": true,
-  "description": "Your team. Your space. Team chat, on your terms. Slackish by OpenWeb \u2014 an open-source team chat demo that runs entirely in the browser.",
+  "description": "Open-source team chat with channels, threads, polls, events and community workspaces.",
   "sideEffects": false,
   "type": "module",
   "scripts": {
@@ -62,5 +62,5 @@
   "bugs": {
     "url": "https://github.com/OpenWeb-Project/slackish/issues"
   },
-  "homepage": "https://github.com/OpenWeb-Project/slackish#readme"
+  "homepage": "https://slackish.app/"
 }

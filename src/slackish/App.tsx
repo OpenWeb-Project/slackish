@@ -73,23 +73,23 @@ export const OPENWEB_URL = "https://openweb.co.nz/";
 
 function DemoBar() {
   return (
-    <div className="demo-bar" role="region" aria-label="Demo mode">
+    <div className="demo-bar" role="region" aria-label="Open source workspace">
       <span className="demo-bar-label">
         <span className="demo-dot" aria-hidden="true" />
-        <span className="demo-long">Demo Mode · Open Source Project</span>
-        <span className="demo-short" aria-hidden="true">Demo · Open source</span>
+        <span className="demo-long">Slackish · Open Source</span>
+        <span className="demo-short" aria-hidden="true">Open source</span>
       </span>
       <span className="demo-bar-actions">
         <button
           className="demo-bar-btn"
-          aria-label="Reset to default demo data"
+          aria-label="Restore sample data"
           onClick={() => {
-            if (confirm("Reset the workspace to the original demo data? Your changes in this browser will be cleared."))
+            if (confirm("Reset the workspace to the original sample data? Your changes in this browser will be cleared."))
               resetDemo();
           }}
         >
-          <span className="demo-long">Reset to default demo data</span>
-          <span className="demo-short" aria-hidden="true">Reset demo</span>
+          <span className="demo-long">Restore sample data</span>
+          <span className="demo-short" aria-hidden="true">Restore sample</span>
         </button>
         <a className="demo-bar-btn demo-bar-cta" aria-label="View on GitHub / Download Code" href={REPO_URL} target="_blank" rel="noopener noreferrer">
           <span className="demo-long">View on GitHub / Download Code</span>

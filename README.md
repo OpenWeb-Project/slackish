@@ -1,59 +1,126 @@
+<div align="center">
+
 # Slackish
 
-**Your team. Your space. Team chat, on your terms.** Slackish by OpenWeb is an open-source team chat app. This repository runs as a self-contained demo: open it and you are signed in as a demo user inside a fully seeded workspace, with no accounts, servers or API keys required.
+**Your team. Your space. Team chat, on your terms.**
 
-## Features
+[Open Slackish](https://slackish.app/) · [Visual guide](docs/user-guide.md) · [Run it yourself](docs/getting-started.md) · [OpenWeb](https://openweb.co.nz/)
 
-- Channels (public, private, announcement-only), sections, starring, muting and channel browser
-- Direct and group messages, threads, reactions, pins, saved items, drafts and mentions
-- Polls, Hui (events) with RSVPs, thread-based event planning and a shared calendar
-- Helper bots: Kaiāwhina (help and `/` commands), Kupu o te rā, Hui reminders and Kawhe roulette
-- Huddles, file attachments, search, activity feed and member directory
-- Multiple workspaces with invite links and per-workspace bot settings
-- Themes, light/dark mode, density and keyboard shortcuts
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f766e.svg)](LICENSE)
+[![OpenWeb project](https://img.shields.io/badge/OpenWeb-Community-4f46e5.svg)](https://openweb.co.nz/projects/slackish)
 
-## Quick start
+</div>
 
-```bash
-git clone https://github.com/OpenWeb-Project/slackish.git slackish
-cd slackish
-npm install   # or: bun install
-npm run dev   # or: bun dev
-```
+Slackish is an open-source team chat and community workspace. Give conversations a home with channels and threads, make decisions with polls, coordinate events, and keep useful context easy to find.
 
-Open http://localhost:8080. No `.env` file is needed. Everything you do is stored in your browser's localStorage; use **Reset to default demo data** in the top bar to start over.
+![Slackish channel workspace with conversations, community navigation and a message composer](docs/screenshots/channels.jpg)
 
-## Architecture
+*The actual application, running from this repository with its included sample workspace. Select any screenshot to inspect it at full size.*
+
+## Start here
+
+| I want to… | Go to… |
+| --- | --- |
+| Understand the platform visually | [Feature tour and guided workflow](docs/user-guide.md) |
+| Run my own copy | [Installation, commands, and troubleshooting](docs/getting-started.md) |
+| Publish an instance or build shared team hosting | [Hosting and backend guide](docs/hosting.md) |
+| Understand the code and customize it | [Architecture and extension guide](docs/architecture.md) |
+| Contribute an improvement | [Contribution guide](CONTRIBUTING.md) |
+
+## Who is it for?
+
+Product communities, working groups, community organizers, and developers building a chat experience they can adapt to their own group.
+
+The repository contains a working application, editable source, an MIT license, and an example workspace to learn from. **The default storage model is browser-local:** you can create and edit records immediately without signing in or provisioning a backend. A shared, authenticated team service requires the backend work described in the [hosting guide](docs/hosting.md).
+
+## What you can do
+
+| Area | What it helps you do | Where to start |
+| --- | --- | --- |
+| Channels and conversations | Organize public, private, and announcement channels; keep topics together with threads. | Channels |
+| Messages and follow-up | Use direct and group messages, reactions, pins, saved items, drafts, and mentions. | DMs / Threads / Later |
+| Polls and decisions | Ask a focused question and collect responses in the conversation. | Channel composer |
+| Hui and calendar | Create events, collect RSVPs, and keep event discussions together. | Events / Calendar |
+| Community directory | Explore people, chapters, and areas of product craft. | People |
+| Helpers and preferences | Explore local helper commands, word-of-the-day and coffee-pairing flows, themes, and workspace settings. | Workspace menu → Bot settings |
+
+## See the platform
+
+### Bring people together
+
+![Bring people together in Slackish](docs/screenshots/events.jpg)
+
+The Hui view gives community events and RSVPs their own place.
+
+### Make the community discoverable
+
+![Make the community discoverable in Slackish](docs/screenshots/people.jpg)
+
+The directory connects sample people with their location and interests.
+
+### Make recurring community rituals easier
+
+![Make recurring community rituals easier in Slackish](docs/screenshots/bots.jpg)
+
+Explore the available helper bots and their workspace configuration.
+
+[See the full walkthrough →](docs/user-guide.md)
+
+## Your first workflow
 
 ```text
-src/
-  routes/index.tsx            Renders the app client-side
-  slackish/                   The chat app (own CSS and store, no UI framework)
-    App.tsx, Shell.tsx, ...   Screens, panels, modals and composer
-    store.ts                  Client state; sends operations through a bound transport
-    net.ts                    Demo transport: runs operations in the browser
-    core/workspace.ts  Workspace rules: permissions, bots, threads, schedules
-    demo/local-db.ts          In-browser database (Supabase-style query subset, localStorage)
-    demo/seed-db.ts           Builds the demo workspace from seed.ts
-    seed.ts                   Sample people, channels, messages and events
+Conversation → Thread → Decision → Event or next action
 ```
 
-Every action (post, react, create channel, RSVP, ...) becomes an operation handled by `core/workspace.ts`. In the demo, `net.ts` runs that handler in the browser against `LocalDb`, and the local change feed updates the UI the same way a realtime database would.
+Open the Product New Zealand workspace. Read an announcement, explore a channel, reply in a thread, save a useful message, and visit Events and People. All changes stay in your own browser.
 
-## Self-hosting with a real backend
+The [step-by-step guide](docs/user-guide.md) explains where to click, what each area does, and how the pieces connect.
 
-The handler code is written against a Supabase-compatible client, so moving to a real database is mostly a transport change:
+## Run it locally
 
-1. Create Postgres tables matching those in `demo/seed-db.ts` (`workspaces`, `profiles`, `workspace_members`, `workspace_roles`, `workspace_member_state`, `workspace_live`, `channels`, `messages`, `events`, `files`, `meta`), each record keeping its JSON `doc` column. Derive `channel_id`, `thread_id`, `user_id` and `ts` for messages (see `derive()` in `local-db.ts`).
-2. Add row-level security so members only read their workspace and the channels they can see; keep writes server-side.
-3. Expose `handle()`, `manage()` and `tick()` from server functions that resolve the signed-in user's member id, passing an admin database client instead of `LocalDb`.
-4. Replace `net.ts` with a transport that calls those functions and subscribes to database change feeds, and add sign-in.
-5. Store attachments in object storage instead of localStorage and schedule `tick()` hourly for the bots.
+Install Git, Node.js 22.12+ (Node 24 was used for repository validation), and Bun. Then:
 
-## License
+```sh
+git clone https://github.com/OpenWeb-Project/slackish.git
+cd slackish
+bun install --frozen-lockfile
+bun run dev
+```
 
-MIT. See [LICENSE](LICENSE).
+Open the local URL printed in your terminal. No `.env`, account, database, or API key is required for this default build. Prefer npm? See the [alternative setup instructions](docs/getting-started.md#using-npm).
 
-## Contributing
+```sh
+bun run test
+bun run build
+bun run preview
+```
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and pull request guidance.
+Build output and deployment differ between the three platforms; follow this repository's [hosting guide](docs/hosting.md).
+
+## Data and capabilities
+
+- Edits are saved in localStorage for this browser and site address. A different browser, device, port, or domain has a separate workspace.
+- The included people and records are sample content. Selecting a person is a local workspace action, not authentication.
+- Reloading normally preserves edits. Clearing site data, using temporary browsing storage, or restoring sample data can remove them.
+- The application does not currently synchronize work between visitors or devices. Publishing the site does not change that storage model.
+- Huddles are room check-in and presence UI; audio/video calling is not implemented. Local invitations and sample people do not create remote accounts. Bot schedules require an open app in the browser build.
+
+## Part of the OpenWeb ecosystem
+
+| Platform | Role in the workflow | Explore |
+| --- | --- | --- |
+| **Slackish** | Discuss feedback, collect context, and share decisions | [App](https://slackish.app/) · [Source](https://github.com/OpenWeb-Project/slackish) |
+| **Baha** | Set direction, prioritize opportunities, and plan releases | [App](https://gobaha.com/) · [Source](https://github.com/OpenWeb-Project/baha) |
+| **Tessera** | Track delivery and maintain the supporting documentation | [App](https://tessera.openweb.co.nz/) · [Source](https://github.com/OpenWeb-Project/tessera) |
+
+A practical loop: discuss a problem in Slackish → capture and prioritize it in Baha → create delivery issues and documentation in Tessera → share the outcome in Slackish. These are independent applications; today the handoffs are manual. There is no shared account, automatic record sync, or live cross-platform integration in the default builds.
+
+[Explore OpenWeb](https://openweb.co.nz/) · [Platform guide](https://openweb.co.nz/projects/slackish) · [Community repositories](https://github.com/OpenWeb-Project)
+
+## Contribute and make it yours
+
+Fork the project, adapt it to your workflow, and share improvements through a pull request. Good starting points include accessibility, clearer empty states, documentation, persistence reliability, and backend adapters. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and validation commands.
+
+[Report an issue](https://github.com/OpenWeb-Project/slackish/issues) · [Download source ZIP](https://github.com/OpenWeb-Project/slackish/archive/refs/heads/main.zip)
+
+Released under the [MIT License](LICENSE). You may use, modify, and redistribute the software, including commercially, subject to the license terms.
