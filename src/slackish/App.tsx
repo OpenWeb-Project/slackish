@@ -69,6 +69,7 @@ function AcceptInvite({ code }: { code: string }) {
 }
 
 export const REPO_URL = "https://github.com/OpenWeb-Project/slackish";
+export const OPENWEB_URL = "https://openweb.co.nz/";
 
 function DemoBar() {
   return (
@@ -90,9 +91,12 @@ function DemoBar() {
           <span className="demo-long">Reset to default demo data</span>
           <span className="demo-short" aria-hidden="true">Reset demo</span>
         </button>
-        <a className="demo-bar-btn demo-bar-cta" aria-label="View on GitHub / Download Code" href={REPO_URL} target="_blank" rel="noreferrer">
+        <a className="demo-bar-btn demo-bar-cta" aria-label="View on GitHub / Download Code" href={REPO_URL} target="_blank" rel="noopener noreferrer">
           <span className="demo-long">View on GitHub / Download Code</span>
           <span className="demo-short" aria-hidden="true">GitHub</span>
+        </a>
+        <a className="demo-bar-link" href={OPENWEB_URL} target="_blank" rel="noopener noreferrer">
+          Back to OpenWeb
         </a>
       </span>
     </div>

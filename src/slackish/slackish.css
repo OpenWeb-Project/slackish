@@ -4333,6 +4333,7 @@ button.mention-me:hover {
 }
 .demo-bar-actions {
   display: inline-flex;
+  align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
@@ -4363,14 +4364,36 @@ button.mention-me:hover {
 .demo-bar-cta:hover {
   background: color-mix(in srgb, var(--brand-kowhai) 85%, white);
 }
+.demo-bar-link {
+  color: var(--brand-paper);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--brand-kowhai) 70%, transparent);
+  white-space: nowrap;
+  padding: 3px 4px;
+  border-radius: 6px;
+}
+.demo-bar-link:hover {
+  color: var(--brand-kowhai);
+  text-decoration-color: currentColor;
+}
+.demo-bar-link:focus-visible {
+  outline: 2px solid var(--brand-kowhai);
+  outline-offset: 2px;
+}
 
 .demo-short {
   display: none;
 }
 @media (max-width: 640px) {
   .demo-bar {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    row-gap: 4px;
     padding: 4px 10px;
+  }
+  .demo-bar-actions {
+    justify-content: flex-end;
   }
   .demo-long {
     display: none;
