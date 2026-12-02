@@ -1,5 +1,9 @@
 <div align="center">
 
+<a href="https://slackish.app/">
+  <img src="public/brand/slackish-app-icon.png" alt="Slackish logo" width="104" height="104">
+</a>
+
 # Slackish
 
 **Your team. Your space. Team chat, on your terms.**
